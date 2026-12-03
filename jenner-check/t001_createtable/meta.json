@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_createtable",
+  "source_file": "createtable.sas",
+  "source_blob_sha": "4cb8401e29fede2973af9936fc766bfee4f195a9",
+  "source_commit": "7a75ca223517a550f49d2b2bcc467fc26e2935f6",
+  "notes": "The author's data step that builds the housing table from the rental CSV; LIBNAME redirected to the working area and the INFILE swapped for 30 inline sample rows of House_Rent_Dataset_clean.csv. Step logic unchanged."
+}

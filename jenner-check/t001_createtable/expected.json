@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-03T16:46:50.797798Z",
+  "_captured_run_id": "r_617d61e416e24a1eb0f759bd94bd1e81",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: Library TEST assigned path=.",
+    "NOTE: DATA TEST.HOUSING",
+    "NOTE: The data set TEST.HOUSING has 30 observations and 13 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "Limit set by ERRORS= option reached.  Further errors of this type will not be printed."
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname test '.';  /* sample run: library redirected to the working area */
+NOTE: Library TEST assigned path=..
+5
+6
+7          data test.housing;
+8          informat Area_type $20.
+9          		City $20.
+10         		Furnishing_status $20.
+11         		Point_of_Contact $20.;
+12         infile datalines dsd;  /* sample rows of House_Rent_Dataset_clean.csv inline */
+13         input Posted_On	Bedroom	Rent	Size	Floor	Total_floor	Area_type $	Area_locality $
+14         			City $ Furnishing_Status $ Tenant_Preferred	$ Bathroom	Point_of_Contact $;
+15         label Bedroom = 'Number of Bedrooms'
+16         		Rent = 'Rent (CAD)'
+17         		Size = 'Size (sq ft)'
+18         		Floor = 'Floor Number'
+19         		Total_Floor = 'Total Floors in Building'
+20         		Area_type = 'Area Type'
+21         		Area_locality = 'Area Locality'
+22         		City = 'City'
+23         		Furnishing_Status = 'Furnishing Status'
+24         		Tenant_Preferred = 'Type of Tenant Preferred'
+25         		Bathroom = 'Number of Bathrooms'
+26         		Point_of_Contact = 'Point of Contact';
+27         datalines;
+58         ;
+59          run;
+NOTE: DATA TEST.HOUSING
+
+NOTE: Processing inline DATALINES (30 lines)
+NOTE: Invalid data for Posted_On in line 28 1-9.
+NOTE: Invalid data for Bedroom in line 28 11-18.
+NOTE: Invalid data for Rent in line 28 20-23.
+NOTE: Invalid data for Size in line 28 25-28.
+NOTE: Invalid data for Floor in line 28 30-34.
+NOTE: Invalid data for Total_floor in line 28 36-46.
+NOTE: Invalid data for Bathroom in line 28 112-119.
+RULE:     ----+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8----+----9----+----0----+----1----+----2----+----3----+----4
+28        Posted_On,Bedrooms,Rent,Size,Floor,Total_floor,Area_type,Area_locality,City,Furnishing_Status,Tenant_Preferred,Bathroom,Point_of_Contact
+Area_type=Area_type City=City Furnishing_status=Furnishing_Status Point_of_Contact=Point_of_Contact Posted_On=.
+Bedroom=. Rent=. Size=. Floor=. Total_floor=. Area_locality=Area_loc Tenant_Preferred=Tenant_P Bathroom=. _ERROR_=1
+_N_=1
+NOTE: Invalid data for Posted_On in line 29 1-10.
+29        2022-05-18,2,166.67,1100,1,2,Super Area,Bandel,Kolkata,Unfurnished,Bachelors/Family,2,Contact Owner
+Area_type=Super Area City=Kolkata Furnishing_status=Unfurnished Point_of_Contact=Contact Owner Posted_On=. Bedroom=2
+Rent=166.67 Size=1100 Floor=1 Total_floor=2 Area_locality=Bandel Tenant_Preferred=Bachelor Bathroom=2 _ERROR_=1 _N_=2
+NOTE: Invalid data for Posted_On in line 30 1-10.
+30        2022-05-13,2,333.33,800,1,3,Super Area,"Phool Bagan, Kankurgachi",Kolkata,Semi-Furnished,Bachelors/Family,1,Contact Owner
+Area_type=Super Area City=Kolkata Furnishing_status=Semi-Furnished Point_of_Contact=Contact Owner Posted_On=. Bedroom=2
+Rent=333.33 Size=800 Floor=1 Total_floor=3 Area_locality=Phool Ba Tenant_Preferred=Bachelor Bathroom=1 _ERROR_=1 _N_=3
+NOTE: Invalid data for Posted_On in line 31 1-10.
+31        2022-05-16,2,283.33,1000,1,3,Super Area,Salt Lake City Sector 2,Kolkata,Semi-Furnished,Bachelors/Family,1,Contact Owner
+Area_type=Super Area City=Kolkata Furnishing_status=Semi-Furnished Point_of_Contact=Contact Owner Posted_On=. Bedroom=2
+Rent=283.33 Size=1000 Floor=1 Total_floor=3 Area_locality=Salt Lak Tenant_Preferred=Bachelor Bathroom=1 _ERROR_=1 _N_=4
+NOTE: Invalid data for Posted_On in line 32 1-10.
+32        2022-07-04,2,166.67,800,1,2,Super Area,Dumdum Park,Kolkata,Unfurnished,Bachelors/Family,1,Contact Owner
+Area_type=Super Area City=Kolkata Furnishing_status=Unfurnished Point_of_Contact=Contact Owner Posted_On=. Bedroom=2
+Rent=166.67 Size=800 Floor=1 Total_floor=2 Area_locality=Dumdum P Tenant_Preferred=Bachelor Bathroom=1 _ERROR_=1 _N_=5
+NOTE: Invalid data for Posted_On in line 33 1-10.
+33        2022-05-09,2,125,850,1,2,Carpet Area,South Dum Dum,Kolkata,Unfurnished,Bachelors,1,Contact Owner
+Area_type=Carpet Area City=Kolkata Furnishing_status=Unfurnished Point_of_Contact=Contact Owner Posted_On=. Bedroom=2
+Rent=125 Size=850 Floor=1 Total_floor=2 Area_locality=South Du Tenant_Preferred=Bachelor Bathroom=1 _ERROR_=1 _N_=6
+NOTE: Invalid data for Posted_On in line 34 1-10.
+34        2022-04-29,2,116.67,600,1,1,Super Area,Thakurpukur,Kolkata,Unfurnished,Bachelors/Family,2,Contact Owner
+Area_type=Super Area City=Kolkata Furnishing_status=Unfurnished Point_of_Contact=Contact Owner Posted_On=. Bedroom=2
+Rent=116.67 Size=600 Floor=1 Total_floor=1 Area_locality=Thakurpu Tenant_Preferred=Bachelor Bathroom=2 _ERROR_=1 _N_=7
+NOTE: Invalid data for Posted_On in line 35 1-10.
+35        2022-06-21,2,166.67,700,1,4,Super Area,Malancha,Kolkata,Unfurnished,Bachelors,2,Contact Agent
+Area_type=Super Area City=Kolkata Furnishing_status=Unfurnished Point_of_Contact=Contact Agent Posted_On=. Bedroom=2
+Rent=166.67 Size=700 Floor=1 Total_floor=4 Area_locality=Malancha Tenant_Preferred=Bachelor Bathroom=2 _ERROR_=1 _N_=8
+NOTE: Invalid data for Posted_On in line 36 1-10.
+36        2022-06-21,1,83.33,250,1,2,Super Area,Malancha,Kolkata,Unfurnished,Bachelors,1,Contact Agent
+Area_type=Super Area City=Kolkata Furnishing_status=Unfurnished Point_of_Contact=Contact Agent Posted_On=. Bedroom=1
+Rent=83.33 Size=250 Floor=1 Total_floor=2 Area_locality=Malancha Tenant_Preferred=Bachelor Bathroom=1 _ERROR_=1 _N_=9
+NOTE: Invalid data for Posted_On in line 37 1-10.
+37        2022-06-07,2,433.33,800,1,2,Carpet Area,"Palm Avenue Kolkata, Ballygunge",Kolkata,Unfurnished,Bachelors,2,Contact Agent
+Area_type=Carpet Area City=Kolkata Furnishing_status=Unfurnished Point_of_Contact=Contact Agent Posted_On=. Bedroom=2
+Rent=433.33 Size=800 Floor=1 Total_floor=2 Area_locality=Palm Ave Tenant_Preferred=Bachelor Bathroom=2 _ERROR_=1 _N_=10
+NOTE: Invalid data for Posted_On in line 38 1-10.
+38        2022-06-20,2,166.67,1000,1,3,Carpet Area,Natunhat,Kolkata,Semi-Furnished,Bachelors/Family,2,Contact Owner
+Area_type=Carpet Area City=Kolkata Furnishing_status=Semi-Furnished Point_of_Contact=Contact Owner Posted_On=. Bedroom=2
+Rent=166.67 Size=1000 Floor=1 Total_floor=3 Area_locality=Natunhat Tenant_Preferred=Bachelor Bathroom=2 _ERROR_=1 _N_=11
+NOTE: Invalid data for Posted_On in line 39 1-10.
+39        2022-05-23,3,416.67,1200,1,4,Carpet Area,"Action Area 1, Rajarhat Newtown",Kolkata,Semi-Furnished,Bachelors/Family,2,Contact Agent
+Area_type=Carpet Area City=Kolkata Furnishing_status=Semi-Furnished Point_of_Contact=Contact Agent Posted_On=. Bedroom=3
+Rent=416.67 Size=1200 Floor=1 Total_floor=4 Area_locality=Action A Tenant_Preferred=Bachelor Bathroom=2 _ERROR_=1 _N_=12
+NOTE: Invalid data for Posted_On in line 40 1-10.
+40        2022-06-07,1,83.33,400,1,1,Carpet Area,Keshtopur,Kolkata,Unfurnished,Bachelors/Family,1,Contact Agent
+Area_type=Carpet Area City=Kolkata Furnishing_status=Unfurnished Point_of_Contact=Contact Agent Posted_On=. Bedroom=1
+Rent=83.33 Size=400 Floor=1 Total_floor=1 Area_locality=Keshtopu Tenant_Preferred=Bachelor Bathroom=1 _ERROR_=1 _N_=13
+NOTE: Invalid data for Posted_On in line 41 1-10.
+41        2022-05-14,1,108.33,250,1,4,Carpet Area,"Tarulia, Keshtopur",Kolkata,Furnished,Bachelors,1,Contact Owner
+Area_type=Carpet Area City=Kolkata Furnishing_status=Furnished Point_of_Contact=Contact Owner Posted_On=. Bedroom=1
+Rent=108.33 Size=250 Floor=1 Total_floor=4 Area_locality=Tarulia, Tenant_Preferred=Bachelor Bathroom=1 _ERROR_=1 _N_=14
+NOTE: Invalid data for Posted_On in line 42 1-10.
+42        2022-05-09,1,91.67,375,1,2,Carpet Area,Dum Dum Metro,Kolkata,Unfurnished,Bachelors/Family,1,Contact Agent
+Area_type=Carpet Area City=Kolkata Furnishing_status=Unfurnished Point_of_Contact=Contact Agent Posted_On=. Bedroom=1
+Rent=91.67 Size=375 Floor=1 Total_floor=2 Area_locality=Dum Dum Tenant_Preferred=Bachelor Bathroom=1 _ERROR_=1 _N_=15
+NOTE: Invalid data for Posted_On in line 43 1-10.
+43        2022-05-05,3,141.67,900,1,2,Carpet Area,Paschim Barisha,Kolkata,Unfurnished,Bachelors,2,Contact Owner
+Area_type=Carpet Area City=Kolkata Furnishing_status=Unfurnished Point_of_Contact=Contact Owner Posted_On=. Bedroom=3
+Rent=141.67 Size=900 Floor=1 Total_floor=2 Area_locality=Paschim Tenant_Preferred=Bachelor Bathroom=2 _ERROR_=1 _N_=16
+NOTE: Invalid data for Posted_On in line 44 1-10.
+44        2022-06-01,3,666.67,1286,1,1,Carpet Area,New Town Action Area 1,Kolkata,Furnished,Bachelors/Family,2,Contact Owner
+Area_type=Carpet Area City=Kolkata Furnishing_status=Furnished Point_of_Contact=Contact Owner Posted_On=. Bedroom=3
+Rent=666.67 Size=1286 Floor=1 Total_floor=1 Area_locality=New Town Tenant_Preferred=Bachelor Bathroom=2 _ERROR_=1 _N_=17
+NOTE: Invalid data for Posted_On in line 45 1-10.
+45        2022-05-17,2,100,600,1,2,Super Area,Barasat,Kolkata,Semi-Furnished,Bachelors/Family,1,Contact Owner
+Area_type=Super Area City=Kolkata Furnishing_status=Semi-Furnished Point_of_Contact=Contact Owner Posted_On=. Bedroom=2
+Rent=100 Size=600 Floor=1 Total_floor=2 Area_locality=Barasat Tenant_Preferred=Bachelor Bathroom=1 _ERROR_=1 _N_=18
+NOTE: Invalid data for Posted_On in line 46 1-10.
+46        2022-06-20,2,166.67,800,1,2,Super Area,Behala,Kolkata,Unfurnished,Bachelors/Family,1,Contact Owner
+Area_type=Super Area City=Kolkata Furnishing_status=Unfurnished Point_of_Contact=Contact Owner Posted_On=. Bedroom=2
+Rent=166.67 Size=800 Floor=1 Total_floor=2 Area_locality=Behala Tenant_Preferred=Bachelor Bathroom=1 _ERROR_=1 _N_=19
+NOTE: Invalid data for Posted_On in line 47 1-10.
+WARNING: Limit set by ERRORS= option reached.  Further errors of this type will not be printed.
+47        2022-06-09,2,183.33,2000,1,3,Carpet Area,Behala Chowrasta,Kolkata,Unfurnished,Bachelors/Family,1,Contact Owner
+Area_type=Carpet Area City=Kolkata Furnishing_status=Unfurnished Point_of_Contact=Contact Owner Posted_On=. Bedroom=2
+Rent=183.33 Size=2000 Floor=1 Total_floor=3 Area_locality=Behala C Tenant_Preferred=Bachelor Bathroom=1 _ERROR_=1 _N_=20
+
+NOTE: The data set TEST.HOUSING has 30 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
